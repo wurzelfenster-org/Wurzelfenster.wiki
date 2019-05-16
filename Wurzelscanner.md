@@ -1,11 +1,13 @@
 ![Alt text](Images/WurzelScanner.jpg?raw=true "Title")
 
+[example images](https://github.com/wurzelfenster-org/Wurzelfenster/tree/master/WurzelScanner/Beispiel%20Bilder)
+
 ### 1. Prerequisites:
 
 - Raspberry Pi
 - micro SD card (with Raspian), +=32 GB recommended -more on that later...
 - Wurzelfenster A4
-- 4 x Clamp (3d printed) 
+- 4 x [3D-Printed G-Clamp](https://www.thingiverse.com/thing:1673030)
 - seal tape
 - scanner (make sure your scanner is supported by SANE: http://www.sane-project.org/sane-supported-devices.html 
             & there is a driver for the raspberry pi)
@@ -73,6 +75,7 @@ pi@raspberrypi:~# mkdir scans
 pi@raspberrypi:~# nano scanCount.txt
 ```
 ### 9. Create scan.sh & make it executable
+copy the [scan script](https://github.com/wurzelfenster-org/Wurzelfenster/blob/master/WurzelScanner/Software/scan.sh)
 
 ```shell
 pi@raspberrypi:~# chmod u+x scan.sh
