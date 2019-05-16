@@ -1,5 +1,3 @@
-# WurzelfensterMessstation
-
 ![Alt text](Images/Messstation.jpg?raw=true "Title")
 
 ## Temperatur  
