@@ -1,6 +1,8 @@
 ![Alt text](Images/WurzelScanner.jpg?raw=true "Title")
 
-[example images](https://github.com/wurzelfenster-org/Wurzelfenster/tree/master/WurzelScanner/Beispiel%20Bilder)
+![Alt text](Images/ackerbohne.gif?raw=true "Title")
+
+[more example images](https://github.com/wurzelfenster-org/Wurzelfenster/tree/master/WurzelScanner/Beispiel%20Bilder)
 
 ### 1. Prerequisites:
 
