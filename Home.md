@@ -1,3 +1,3 @@
-Welcome to the Wurzelfenster wiki!
+Welcome to the Wurzelfenster Wiki!
 
 
