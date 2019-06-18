@@ -12,13 +12,16 @@
 - 4 x [3D-Printed G-Clamp](https://www.thingiverse.com/thing:1673030)
 - seal tape
 - scanner (make sure your scanner is supported by SANE: http://www.sane-project.org/sane-supported-devices.html 
-            & there is a driver for the raspberry pi)
+            & there is a driver for the raspberry pi - some 3rd party binaries are not available for ARM chips)
     - tested scanners:
+        - EPSON perfection 1250 Photo (*)
         - EPSON perfection 1670
         - EPSON perfection 2400 Photo
         - EPSON perfection 2480
         - EPSON perfection 2580
-        
+
+(*) works despite SANE claiming it's incompatible
+
 ### 2. Connect to the Pi
 Make sure you can somehow talk to your pi, either by connecting keyboard, mouse and a monitor or via ssh
 - this might help for a headless setup (without monitor/keyboard/mouse): https://desertbot.io/blog/headless-raspberry-pi-3-bplus-ssh-wifi-setup
@@ -74,7 +77,7 @@ pi@raspberrypi:~# mkdir scans
 ```
 ### 8. Create scanCount.txt file
 ```shell
-pi@raspberrypi:~# nano scanCount.txt
+pi@raspberrypi:~# touch scanCount.txt
 ```
 ### 9. Create scan.sh & make it executable
 copy the [scan script](https://github.com/wurzelfenster-org/Wurzelfenster/blob/master/WurzelScanner/Software/scan.sh)
