@@ -6,13 +6,13 @@
 
 ### 1. Prerequisites:
 
-- Raspberry Pi
+- [Raspberry Pi](https://www.raspberrypi.org/)
 - micro SD card (with Raspian), +=32 GB recommended -more on that later...
 - Wurzelfenster A4
 - 4 x [3D-Printed G-Clamp](https://www.thingiverse.com/thing:1673030)
 - seal tape
-- scanner (make sure your scanner is supported by SANE: http://www.sane-project.org/sane-supported-devices.html 
-            & there is a driver for the raspberry pi - some 3rd party binaries are not available for ARM chips)
+- scanner
+    - make sure your scanner is supported by SANE ([list of supported devices](http://www.sane-project.org/sane-supported-devices.html)) & there is a driver for the raspberry pi (some 3rd party binaries are not available for ARM chips)
     - tested scanners:
         - EPSON perfection 1250 Photo (*)
         - EPSON perfection 1670
@@ -26,10 +26,11 @@
 Make sure you can somehow talk to your pi, either by connecting keyboard, mouse and a monitor or via ssh
 - this might help for a headless setup (without monitor/keyboard/mouse): https://desertbot.io/blog/headless-raspberry-pi-3-bplus-ssh-wifi-setup
 
-### 3. Connect the Pi to the internet
+### 3. Connect the Pi to the Internet
 You have probably done that already :O change your password!
-### 4. Install SANE and imagemagick
-sane is used to communicate with the scanner, imagemagick is used to convert/crop/ the scaned images.
+
+### 4. Install [SANE](http://www.sane-project.org) and [imagemagick](https://imagemagick.org)
+SANE is used to communicate with the scanner, imagemagick is used to convert/crop/ the scanned images.
 ```shell
 pi@raspberrypi:~# sudo apt-get update && sudo apt-get upgrade
 pi@raspberrypi:~# sudo apt-get install sane
@@ -96,8 +97,25 @@ MAILTO=""
 */30 * * * *  ~/scan.sh >>~/scan.log 2>&1
 ```
 
+### 11. Making video:
+There are multiple ways of achieving this. One way is to:
 
+#### 11.1 Install [ffmpeg](https://ffmpeg.org/) on your local machine
 
-### 11. further reading:
-compression  
+#### 11.2 Copy PNG files from raspberry pi to your local machine:
+```
+scp pi@raspberrypi.local:./scans/*.png .
+```
+
+#### 11.3 Generate mp4 video:
+```
+ffmpeg -start_number 0 -i kresse-600-%04d.png -vf format=yuv420p,scale=800x600,fps=25 out.mp4
+```
+
+### 12. Further reading:
+compression
 https://stackoverflow.com/questions/27267073/imagemagick-lossless-max-compression-for-png
+
+ffmpeg slideshow
+https://trac.ffmpeg.org/wiki/Slideshow
+
