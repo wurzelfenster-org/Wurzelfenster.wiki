@@ -1,7 +1,7 @@
 # Was ist Boden?
 
 Finde es herraus!  
-Mit der:
+
 * [1. Fingerprobe]()  
 * [2. Schlämmprobe](https://elsenbruch.info/ch9_down/Station_Bodenart_Schlaemmprobe.pdf)  
 * [3. Gießprobe](https://hypersoil.uni-muenster.de/1/01/02.htm)  
