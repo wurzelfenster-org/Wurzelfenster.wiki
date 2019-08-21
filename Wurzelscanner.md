@@ -6,7 +6,8 @@
 
 ### 1. Prerequisites:
 
-- [Raspberry Pi](https://www.raspberrypi.org/)
+- [Raspberry Pi](https://www.raspberrypi.org/) 
+    - If you have an old laptop, you could install [Raspberry Pi Desktop](https://www.raspberrypi.org/downloads/raspberry-pi-desktop/) on it. It gives you RPi with a screen and keyboard ;)
 - micro SD card (with Raspian), +=32 GB recommended -more on that later...
 - Wurzelfenster A4
 - 4 x [3D-Printed G-Clamp](https://www.thingiverse.com/thing:1673030)
@@ -72,7 +73,7 @@ https://wiki.ubuntuusers.de/Scanner/
 #### 6.2 add udev rule
 https://wiki.archlinux.org/index.php/SANE
 
-### 7. Create folder to store scaned images
+### 7. Create folder to store scanned images
 ```shell
 pi@raspberrypi:~# mkdir scans
 ```
@@ -106,10 +107,16 @@ There are multiple ways of achieving this. One way is to:
 ```
 scp pi@raspberrypi.local:./scans/*.png .
 ```
+If you prefer GUI, you could use tools such as [Cyberduck (Mac/Windows)](https://cyberduck.io/), [FileZilla (all platforms)](https://filezilla-project.org/) or [WinSCP (Windows only)](https://winscp.net/eng/index.php)
 
-#### 11.3 Generate mp4 video:
+#### 11.3 Generate mp4 video (adapt the command accordingly to your filenames):
 ```
 ffmpeg -start_number 0 -i kresse-600-%04d.png -vf format=yuv420p,scale=800x600,fps=25 out.mp4
+```
+
+If you want to add a text to the video to show how much time passed, add `drawtext`. The following command assumes 30 minutes span between the images, and generates video of 12 FPS:
+```
+ffmpeg -start_number 0 -i kresse-600-%04d.png -framerate 12 -vf format=yuv420p,scale=1650x1180,drawtext="fontfile=/Library/Fonts/DroidSansMono.ttf:text='%{eif\:n*(30/60)\:d} h':fontsize=70:fontcolor='white':x=860-text_w/2:y=1000" out_12fps.mp4
 ```
 
 ### 12. Further reading:
@@ -119,3 +126,5 @@ https://stackoverflow.com/questions/27267073/imagemagick-lossless-max-compressio
 ffmpeg slideshow
 https://trac.ffmpeg.org/wiki/Slideshow
 
+if the images (and video) are too dark, you could use ImageMagick's `mogrify` command:
+`mogrify -path enh -auto-gamma -auto-level *.png`
