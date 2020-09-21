@@ -10,7 +10,7 @@
     - If you have an old laptop, you could install [Raspberry Pi Desktop](https://www.raspberrypi.org/downloads/raspberry-pi-desktop/) on it. It gives you RPi with a screen and keyboard ;)
 - micro SD card (with Raspian), +=32 GB recommended -more on that later...
 - Wurzelfenster A4
-- 4 x [3D-Printed G-Clamp](https://www.thingiverse.com/thing:1673030)
+- 4 x [3D-Printed G-Clamp](https://www.thingiverse.com/thing:1673030)  (optional)
 - seal tape
 - scanner
     - make sure your scanner is supported by SANE ([list of supported devices](http://www.sane-project.org/sane-supported-devices.html)) & there is a driver for the raspberry pi (some 3rd party binaries are not available for ARM chips)
